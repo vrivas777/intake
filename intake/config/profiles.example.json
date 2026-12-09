@@ -1,0 +1,17 @@
+{
+  "profiles": {
+    "ABC - My Short Film": {
+      "root": "P:/Shorts/ABC",
+      "structure": "sequence_based",
+      "show": "ABC",
+      "notes": "Example sequence-based project"
+    },
+    "XYZ - Commercial": {
+      "root": "P:/Commercials/XYZ",
+      "structure": "date_bucketed",
+      "show": "XYZ",
+      "notes": "Example date-bucketed shoot"
+    }
+  },
+  "active": "ABC - My Short Film"
+}

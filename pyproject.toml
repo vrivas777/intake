@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "intake"
+version = "1.0.0"
+description = "Watch-folder media ingest for VFX and post-production"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["PyQt5>=5.15", "watchdog>=3.0", "exifread>=3.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+intake = "intake.app:main"
+
+[tool.setuptools.packages.find]
+include = ["intake*"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "I"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools.package-data]
+intake = ["config/*.json"]

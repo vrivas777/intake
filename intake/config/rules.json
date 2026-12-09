@@ -1,0 +1,194 @@
+{
+  "naming_patterns": [
+    {
+      "name": "studio_standard",
+      "description": "SHOW_SQ###_SH###_type_v###",
+      "regex": "^(?P<show>[A-Z0-9]+)_(?P<seq>SQ[0-9]+)_(?P<shot>SH[0-9]+)_(?P<asset_type>[a-zA-Z0-9]+)_v(?P<version>[0-9]+)",
+      "example": "ABC_SQ010_SH020_plate_v001.1001.exr"
+    },
+    {
+      "name": "studio_with_episode",
+      "description": "SHOW_EP##_SQ###_SH###_type_v###",
+      "regex": "^(?P<show>[A-Z0-9]+)_(?P<episode>EP[0-9]+)_(?P<seq>SQ[0-9]+)_(?P<shot>SH[0-9]+)_(?P<asset_type>[a-zA-Z0-9]+)_v(?P<version>[0-9]+)",
+      "example": "ABC_EP01_SQ010_SH020_plate_v001.1001.exr"
+    },
+    {
+      "name": "arri_camera",
+      "description": "ARRI/camera naming — A###C###_YYMMDD_CAM",
+      "regex": "^(?P<roll>[A-Z])(?P<seq_num>[0-9]{3})C(?P<shot_num>[0-9]{3})_(?P<date>[0-9]{6})_(?P<cam>[A-Z0-9]+)",
+      "example": "A002C004_210523_RNDK.mxf",
+      "asset_type_override": "camera_raw",
+      "show_source": "profile",
+      "seq_prefix": "SQ",
+      "shot_prefix": "SH"
+    },
+    {
+      "name": "client_delivery",
+      "description": "Client's free-form name - needs manual assignment",
+      "regex": null,
+      "example": "shot_010_plate_final_APPROVED.mov"
+    }
+  ],
+  "asset_types": {
+    "plate": {
+      "folder": "plates/main",
+      "label": "Plate"
+    },
+    "plates": {
+      "folder": "plates/main",
+      "label": "Plate"
+    },
+    "camera_raw": {
+      "folder": "plates/camera_raw",
+      "label": "Camera Raw"
+    },
+    "ref": {
+      "folder": "ref/client",
+      "label": "Reference"
+    },
+    "reference": {
+      "folder": "ref/client",
+      "label": "Reference"
+    },
+    "audio": {
+      "folder": "audio",
+      "label": "Audio"
+    },
+    "lut": {
+      "folder": "color/luts",
+      "label": "LUT"
+    },
+    "cdl": {
+      "folder": "color/cdl",
+      "label": "CDL"
+    },
+    "camera": {
+      "folder": "camera",
+      "label": "Camera"
+    },
+    "cam": {
+      "folder": "camera",
+      "label": "Camera"
+    },
+    "geo": {
+      "folder": "geo",
+      "label": "Geo"
+    },
+    "scan": {
+      "folder": "plates/scan",
+      "label": "Scan"
+    },
+    "editorial": {
+      "folder": "editorial",
+      "label": "Editorial"
+    },
+    "matte": {
+      "folder": "plates/matte",
+      "label": "Matte"
+    },
+    "element": {
+      "folder": "elements",
+      "label": "Element"
+    },
+    "comp": {
+      "folder": "renders/comp",
+      "label": "Comp"
+    },
+    "roto": {
+      "folder": "renders/roto",
+      "label": "Roto"
+    },
+    "prep": {
+      "folder": "renders/prep",
+      "label": "Prep"
+    },
+    "paint": {
+      "folder": "renders/prep",
+      "label": "Paint"
+    },
+    "cg": {
+      "folder": "renders/cg",
+      "label": "CG"
+    },
+    "fx": {
+      "folder": "renders/fx",
+      "label": "FX"
+    },
+    "dmp": {
+      "folder": "renders/dmp",
+      "label": "Matte painting"
+    },
+    "trk": {
+      "folder": "track",
+      "label": "Track"
+    }
+  },
+  "project_roots": [
+    "P:/",
+    "//NAS/projects/",
+    "C:/Projects/"
+  ],
+  "project_structure": {
+    "sequence_based": "{root}/{show}/sequences/{seq}/{shot}/{asset_folder}/v{version}/",
+    "episodic": "{root}/{show}/episodes/{episode}/{seq}/{shot}/{asset_folder}/v{version}/",
+    "date_bucketed": "{root}/{show}/ref/client/{date_bucket_path}/"
+  },
+  "arri_mapping": {
+    "description": "How ARRI rolls map to the shot structure",
+    "roll_to_seq": true,
+    "clip_to_shot": true,
+    "version": "001",
+    "note": "A002C004 → seq=SQ002, shot=SH004. The show comes from the active profile."
+  },
+  "watch_folder": "_INCOMING",
+  "extensions": {
+    "image_sequences": [
+      ".exr",
+      ".dpx",
+      ".tiff",
+      ".tif",
+      ".jpg",
+      ".jpeg",
+      ".png"
+    ],
+    "video": [
+      ".mov",
+      ".mp4",
+      ".mxf",
+      ".avi",
+      ".r3d",
+      ".braw"
+    ],
+    "audio": [
+      ".wav",
+      ".aiff",
+      ".aif",
+      ".mp3"
+    ],
+    "color": [
+      ".cube",
+      ".cc",
+      ".ccc",
+      ".cdl",
+      ".clf"
+    ],
+    "geo": [
+      ".abc",
+      ".fbx",
+      ".obj",
+      ".usd",
+      ".usda",
+      ".usdc"
+    ],
+    "camera": [
+      ".abc",
+      ".fbx",
+      ".chan"
+    ],
+    "lut": [
+      ".cube",
+      ".3dl",
+      ".lut"
+    ]
+  }
+}
